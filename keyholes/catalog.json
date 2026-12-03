@@ -1,0 +1,167 @@
+[
+  {
+    "num": 1,
+    "id": "01_coupled_wings",
+    "title": "Coupled Wings",
+    "subtitle": "Adler / Kuramoto phase pair",
+    "date": "2026-11-15",
+    "duration": "0:27",
+    "duration_sec": 27.20,
+    "thesis": "Single-channel frequency averages blur free drift, critical phase slips, and mutual lock; stereo phase relation hears the coupling immediately.",
+    "notes": "Three movements of two coupled oscillators ($\\theta_1, \\theta_2$) across coupling $K = 0$ (free drift), $K \\lesssim \\Delta\\omega$ (critical intermittency / phase slips), and $K > \\Delta\\omega$ (mutual phase lock), rendered in stereo (`L = oscillator 1`, `R = oscillator 2`) alongside marginal vs. relational diagnostics."
+  },
+  {
+    "num": 2,
+    "id": "02_chiral_ring",
+    "title": "Chiral 3-Ring",
+    "subtitle": "Pairwise-blind handedness",
+    "date": "2026-11-16",
+    "duration": "0:24",
+    "duration_sec": 24.20,
+    "thesis": "Marginal speeds and unsigned pairwise phase distances are completely blind to orientation; only the oriented 3-cycle and stereo circulation separate clockwise from counterclockwise.",
+    "notes": "Three oscillators around a directed ring comparing $+2\\pi/3$ (`L -> C -> R`), $-2\\pi/3$ (`R -> C -> L`), and $\\alpha = 0$ (in-phase lock). Marginal speeds and unsigned pairwise phase distances $|\\operatorname{wrap}(\\theta_i - \\theta_j)|$ are blind to handedness; only the oriented 3-cycle $\\chi_3$ and stereo panning distinguish them."
+  },
+  {
+    "num": 3,
+    "id": "03_gauge_and_holonomy",
+    "title": "Gauge vs. Holonomy",
+    "subtitle": "4-node U(1) tight-binding diamond",
+    "date": "2026-11-17",
+    "duration": "0:32",
+    "duration_sec": 31.75,
+    "thesis": "A bare node sum mistakes pure gauge for physical beating; a closed-loop interferometer collapses pure gauge back to flat (`1.11e-14`) and reveals exact Aharonov–Bohm caging at $\\pi$-flux.",
+    "notes": "A $U(1)$-gauged tight-binding diamond comparing Flat ($A = 0, \\Phi = 0$), Pure Gauge ($A = d\\alpha, \\Phi = 0$), Quarter-Flux ($\\Phi = \\pi/2$), and $\\pi$-Flux Caging ($\\Phi = \\pi$) at matched marginal edge-phase RMS (`2.1193 rad`). The local edge keyhole cannot separate pure gauge from curvature, and the bare-node sum $\\sum_j z_j(t)$ mistakes pure gauge for physical beating (Part A); the closed-loop interferometer (`L = z_0`, `R = z_3`, Part B) recovers `Flat == Pure Gauge` to `1.11e-14`, resolves the 4-mode splitting at $\\pi/2$, and hits exact Aharonov–Bohm caging ($z_3 \\equiv 0$) at $\\pi$."
+  },
+  {
+    "num": 4,
+    "id": "04_isospectral_drums",
+    "title": "Isospectral Drums",
+    "subtitle": "Two 6-vertex graphs, one spectrum",
+    "date": "2026-11-17",
+    "duration": "0:19",
+    "duration_sec": 19.35,
+    "thesis": "Two non-isomorphic graphs produce identical global chords (`3.02e-13`) when excited uniformly; striking single vertices exposes the hub and dangling leaf hiding in the eigenvectors.",
+    "notes": "Two non-isomorphic connected 6-vertex graphs with different degree sequences (`(2, 2, 2, 2, 2, 4)` vs. `(1, 2, 2, 3, 3, 3)`) sharing the exact combinatorial Laplacian spectrum $\\{0, 3-\\sqrt{5}, 2, 3, 3, 3+\\sqrt{5}\\}$. Exciting all modes equally produces identical global chords (`max diff = 3.02e-13`, Part A); striking individual vertices sorted by degree (Part B) exposes the hidden geometry through their local mode weights $|e_k(v)|^2$ (`0.6854` high-mode hub vs. `0.6854` low-mode dangling leaf)."
+  },
+  {
+    "num": 5,
+    "id": "05_nonnormal_surge",
+    "title": "Non-Normal Surge",
+    "subtitle": "Same eigenvalues, different future",
+    "date": "2026-11-18",
+    "duration": "0:22",
+    "duration_sec": 21.95,
+    "thesis": "A feedforward cascade shares the exact stable eigenvalues $\\{-1.8, -1.4, -1.0\\}$ of a calm diagonal decay, yet swells `5.185×` before decaying and flips unstable under a `0.08` nudge.",
+    "notes": "Compares a normal 3-node decay generator (`c = 0`) against a feedforward cascade (`c = 6`) sharing the exact eigenvalues $\\{-1.8, -1.4, -1.0\\}$ (`max diff = 0.00e+00`, spectral abscissa $\\alpha = -1.0$). Both a normal tap (`L`, `220 Hz`) and a downstream non-normal tap (`R`, `495 Hz`) decay monotonically from `1.000`; tapping upstream (`L`) triggers a $1 \\to 2 \\to 3$ cascade swelling to `5.185×` norm (`t = 1.44 s`, $\\omega(A) = +2.8615$, $\\kappa(V) = 479.06$) before decaying. Adding tiny corner feedback $E_{13} = +0.08$ (`12.5×` smaller than $|\\alpha(A)|$, exceeding the pseudospectral distance `0.0660`) leaves the normal system untouched (`alpha = -1.0000`) while flipping the non-normal system unstable (`alpha = +0.0602`)."
+  },
+  {
+    "num": 6,
+    "id": "06_phase_keyhole",
+    "title": "The Phase Keyhole",
+    "subtitle": "Same power spectrum, four different worlds",
+    "date": "2026-11-19",
+    "duration": "0:23",
+    "duration_sec": 22.60,
+    "thesis": "Four signals share the exact discrete power spectrum and autocorrelation to `7.16e-16` — yet sound like a stationary fog, a forward chime cadence, its time reversal, and a frozen-lake ping.",
+    "notes": "Constructs four 4.0 s signals sharing the exact discrete power spectrum $|X[k]|^2$ (`max rel err <= 7.16e-16`) and circular autocorrelation $R[\\tau]$ (`3.33e-16`): a phase-randomized stationary pad (`ExKurt = -0.035`), a forward 4-chime cadence (`A3–E4–B4–C#5`, `ExKurt = +10.842`, `T_env = +0.04588`), its exact time reversal (`Hist err = 0.00e+00` across every 1-point moment, `T_env = -0.04588`, `Im(B)` flipped to `1.9e-19`), and an all-pass flexural (\"frozen-lake\") dispersed twin (`ExKurt = +1.721`, `Im(B) = -4.20e-3` out of `|B| = 4.20e-3`, `A3_raw = -0.297`), followed by a stereo parallax movement (`L = forward`, `R = reversed`)."
+  },
+  {
+    "num": 7,
+    "id": "07_ep_chiral_switch",
+    "title": "Exceptional Point Monodromy",
+    "subtitle": "Chiral mode switching around a branch point",
+    "date": "2026-11-21",
+    "duration": "0:37",
+    "duration_sec": 37.47,
+    "thesis": "The static eigenvalue keyhole sees clockwise and counterclockwise loops as mirror-identical; integrating the true non-Hermitian ODE erases initial state memory and splits a shared chord by orientation alone.",
+    "notes": "Drives a 2-mode non-Hermitian resonator $H(\\theta)$ along closed loops starting and ending at the Hermitian point $g\\sigma_x$ (`|-> = A3 220 Hz` Left, `|+> = E4 330 Hz` Right, coalescing at `C#4 275 Hz` Center). The static eigenvalue keyhole predicts symmetric mode swapping around the exceptional point (`2*pi` frequency swap, exact `4*pi` parallel-transport sign flip `<R(0)|R(4*pi)> = -1.000000000000`) and sees CCW and CW loops as mirror-identical (`max |Re lam_CCW - Re lam_CW| = 0.000e+00`, `max |Im lam_CCW - Im lam_CW| = 0.000e+00`). Integrating the true projective non-Hermitian ODE (`T_loop = 24.0`, `DOP853`) breaks adiabaticity on the lossy branch: trivial loops stay adiabatic (`0.9991` / `0.9992`), whereas encircling the EP erases initial-state memory to `2.665e-15` — CCW always exits in `|+> (E4)` (`0.999539`) and CW always exits in `|-> (A3)` (`0.999539`), culminating in a stereo chiral mirror splitting a shared `A3+E4` chord into opposite notes purely by loop orientation."
+  },
+  {
+    "num": 8,
+    "id": "08_stability_is_not_convex",
+    "title": "Stability Is Not Convex",
+    "subtitle": "The frozen-instant keyhole (direct physical waveform)",
+    "date": "2026-11-21",
+    "duration": "0:30",
+    "duration_sec": 30.48,
+    "thesis": "Switching between two strictly decaying oscillators explodes `+36 dB`; switching between two exploding saddles traps a speck forever into a singing A-major chord.",
+    "notes": "Direct physical waveform sonification (exact closed-form piecewise matrix exponentials with sub-sample event stepping — no external carrier synth) showing that both the frozen-instant and time-average eigenvalue keyholes fail in both directions when generators do not commute. **Part I (Stable + Stable → Explosion):** two $90^\\circ$-rotated strictly Hurwitz oscillators (`f0 = 220 Hz`, `alpha = 1.60 s^-1`, entire convex hull decaying at `-1.600000 s^-1`, `max dev = 2.22e-16`) decay under static `A1`/`A2`/`A_bar`, fast switching, and half-cycle switching, hang motionless at exact neutral `tau_neut = 1.134294 ms` (`lambda_Floq = -9.79e-14`), and bloom `+36.0 dB` (`63.2×`) at quarter-period `tau_res = 1.1364 ms`. **Part II (Unstable + Unstable → Trap):** two $90^\\circ$-rotated 2D hyperbolic saddles (`w0 = 2*pi*440 Hz`, unstable eig `+2764.6 s^-1`, zero-mean `V_bar = 0`) eject a `1e-12` speck in `10.23 ms` when frozen and escape in `0.860 s` just `2e-6 rad` past the Euler–Bernoulli boundary $\\phi_c = 1.875104068711961$ ($\\cos\\phi_c \\cosh\\phi_c = -1$), yet trap eternally for $0 < \\phi < \\phi_c$ (`max ||mu|-1| = 2.22e-16`); at $\\phi = \\pi/2$, the raw trajectory `(x(t), y(t))` sings a bound A-major chord (`220, 660, 1100 Hz`), and a ponderomotive sweep climbs from `82.7 Hz` to `368.6 Hz` before flaring into the wall at $\\phi_c + 0.00049$."
+  },
+  {
+    "num": 9,
+    "id": "09_two_region_keyhole",
+    "title": "The Two-Region & Effect-Norm Keyholes",
+    "subtitle": "Sorkin's ghost and the non-commutative umbrella",
+    "date": "2026-11-22",
+    "duration": "0:33",
+    "duration_sec": 32.95,
+    "thesis": "A measurement that obeys pairwise non-signaling and tiny scalar POVM deficit can still leak an impossible Sorkin signal through an intermediate region — or drain coherence to silence across a non-commutative umbrella.",
+    "notes": "Brings two operational blind spots of relativized QFT causality into a 6-movement stereo lab (`A3 = 220 Hz` Left / `C#4 = 275 Hz` Center / `E4 + B4 = 330 + 495 Hz` Right). **Part I (Two-Region Keyhole, exact 2-mode Fock space, $\\dim = 324$):** Alice sends a 4-beat kick cadence on `L`; Charlie's `R` readout is exact zero (`4.44e-16`) without Bob (M1) and exact zero (`3.33e-16`) through a relativized PSNI local-product Bob (M2), yet bleeds cleanly into `R` through both effect-first relativized Lüders Bob (M3, `2.27e-4`) and channel-first mixture Lüders Bob (M4, `2.81e-4`). **Part II (Effect-Norm Keyhole, fixed POVM deficit $\\delta = 0.05$, exact $N = 400$ $\\dim = 802$ matrices + closed-form continuation):** with `max |[B_i, Z_2]| = 0.0` and deficit held fixed at `0.050000`, the commuting control (M5) keeps column error `0.049555 <= 0.05` and Charlie's coherence bright (`0.9749`), whereas tilting the $N$-spoke umbrella (M6, `N = 400, c = 0.30`: `col_err = 0.5242` = `10.5× delta`; sweeping to `N = 10^10`: `col_err >= 1.9721` = `39.4× delta`, `Z_2 coh = 0.0139`) drains Charlie's coherence to silence while the Powers–Størmer trace bound holds throughout."
+  },
+  {
+    "num": 10,
+    "id": "10_copy_keyhole",
+    "title": "The Copy Keyhole",
+    "subtitle": "Pascal cusps, Galois immunity, and the 2×2 staircase",
+    "date": "2026-11-23",
+    "duration": "0:36",
+    "duration_sec": 35.66,
+    "thesis": "A joint quantum measure can remain strictly positive on every subset of 1, 2, 3, or 4 copies — and then shatter negative on copy 5, carving a fractal Pascal comb of algebraic cusps.",
+    "notes": "Studies the smallest arena where weak positivity and strong positivity diverge under composition: the $2 \\times 2$ indefinite form $D(r, \\gamma)$ ($r > 1, \\gamma > 1$), factored in the hypercube Walsh–Hadamard basis (8 movements). **Part I (Exact Rational $2 \\times 2$ Staircase, bit-exact `int64` + arbitrary-precision `Fraction` over all $2^{2^n}-1$ subsets):** with $m_k = \\binom{k}{\\lfloor k/2 \\rfloor} + 1 \\in \\{2, 3, 4, 7\\}$, the pairs `(2, 9/8)`, `(3, 17/16)`, `(4, 65/64)`, `(7, 201/200)` stay strictly positive across all $3, 15, 255, 65{,}535$ non-empty subsets up to $n = 1, 2, 3, 4$ copies and shatter negative at $n = 2, 3, 4, 5$. **Part II (Pascal–Galois Landscape Sweeps):** tracks $\\log_{10}(\\gamma_n(r) - 1)$ (`R`) against the smooth 1-copy horizon (`L`): a single cusp at $r = 2$ for $n = 2$, 10 algebraic cusps at $n = 3$, and 135 cusps at $n = 4$ while staying strictly positive at $\\sqrt{2}, \\varphi, e, \\pi$. **Part III (Galois Immunity Duet):** stereo parallax between totally positive $r = \\varphi^2$ (`L`, exact zero gap at $n=3$) and $r = \\varphi$ (`R`, negative conjugate $-\\varphi^{-1} < 0$, immune to exact collapse at every finite $n$)."
+  },
+  {
+    "num": 11,
+    "id": "11_brillouin_keyhole",
+    "title": "The Brillouin Keyhole",
+    "subtitle": "Fermion doubling, bulk–boundary split, and the Ginsparg–Wilson circle",
+    "date": "2026-11-24",
+    "duration": "0:39",
+    "duration_sec": 38.59,
+    "thesis": "A smooth barrier lets a naive lattice fermion glide 99.9998% through like a one-way chiral wave; compressing the same barrier to one site wakes the hidden $k = \\pi$ doubler and bounces 80.5% back.",
+    "notes": "Probes how the infrared keyhole hides lattice fermion doubling — and the exact price paid by each escape around Nielsen–Ninomiya (7 movements). **Part I (Real-Time Scattering, M1–M5):** launching a smooth right-mover ($k \\approx 0$) on a naive 1D lattice (`N = 101`) at a smooth barrier transmits `99.9998%` (`R = 1.16e-6`, M1); compressing the exact same barrier area onto one site wakes the hidden $k = \\pi$ doubler with exact mode-conversion reflection `R = 0.80493401` (M2). The nonlocal SLAC operator transmits `100.000000%` (`R = 2.06e-14`, M3) but violates Lieb–Robinson locality (`1.06e+71×` naive at `t = 0.5`). On a 2D QWZ Chern insulator slab (`M = 1.5, C = +1`), a thick slab (`Ly = 12`, M4) glides `99.87%` locally around a brick wall, while pinching it thin (`Ly = 3`, M5) wakes the far-wall mirror twin (`R = 72.77%`). **Part II (Ginsparg–Wilson Circle & Lattice Index, M6–M7):** on a $12 \\times 12$ Euclidean torus with uniform $U(1)$ flux `Q in {0, +1, +2, -1}`, naive Dirac cancels the anomaly to index `0`, Wilson breaks chirality, and Neuberger overlap stays exponentially local, satisfies Ginsparg–Wilson to `<= 3.7e-14`, and achieves the exact Atiyah–Singer index `0, -1, -2, +1` by banking opposite chiral charge `+Q` in the heavy $\\lambda = 2$ doublers."
+  },
+  {
+    "num": 12,
+    "id": "12_boundary_keyhole",
+    "title": "The Boundary Keyhole",
+    "subtitle": "Non-Hermitian skin collapse, winding transitions, and parity-cloaked walls",
+    "date": "2026-11-25",
+    "duration": "0:36",
+    "duration_sec": 36.10,
+    "thesis": "Snipping one bond on a 32-site ring collapses a complex eigenvalue ellipse onto the real line (`cond = 2^31`); on a 5D domain-wall slab, an exact $s$-parity cloaks the wall so open-box error drops `1.76e13×` below the ring.",
+    "notes": "Shows how periodic spectra, open-box spectra, and finite-box singular values can disagree by 14 orders of magnitude once hopping is non-reciprocal or chiral (6 movements). **Part I (The Snipped Bond, Hatano–Nelson $N = 32$, M1–M3):** PBC traces a complex ellipse (`max|Im E| = 1.2`, flat plane waves), whereas snipping one bond collapses the spectrum onto the real line (`max|Im E| = 0`, `cond(S) = 2^31 = 2.15e9`, all 32 states piled on the right edge). Re-stitching with a thread $\\eta$ keeps eigenvalues 100% real below $\\eta_c \\sim 2.33 \\times 10^{-10}$ and inflates them sharply above; in real time, an OBC packet surges identically with PBC across the bulk (`5.02e7×`) before slamming into the skin wall. **Part II (Chiral Wilson Chain & $a_5 = 1/m$ Winding Transition, M4):** crossing $a_5 = 10/7$ re-opens the periodic bulk gap smoothly while spawning an open-box boundary zero mode that freezes `|G_open - G_inf| = 1.281`. **Part III (The Parity-Cloaked Wall, 5D Domain-Wall Fermion, M5–M6):** at $2L = 64$, exact $s$-parity $P_s = \\operatorname{diag}(R_5, -R_5)$ (`||[P_s, T]|| = 2.2e-16`) blocks light-to-light wall reflection identically (`1.24e-14`), making open-box `|G_open - G_inf| = 8.56e-14` (`1.76e13×` cleaner than the periodic ring)."
+  },
+  {
+    "num": 13,
+    "id": "13_krein_keyhole",
+    "title": "The Krein Keyhole",
+    "subtitle": "Indefinite inner products, zero-energy runaways, and the lattice pearl necklace",
+    "date": "2026-11-26",
+    "duration": "0:37",
+    "duration_sec": 36.85,
+    "thesis": "A $J$-self-adjoint operator can hide negative-norm ghosts behind 100%-real eigenvalues until opposite-signature modes collide — blooming `+31.3 dB` at exact zero Krein energy, and stringing a three-bubble pearl necklace across a lattice transfer operator.",
+    "notes": "Explores $J$-self-adjoint operators ($J A = A^\\dagger J$, indefinite Krein metric $J = J^\\dagger = J^{-1}$, 6 movements). **Part I ($2 \\times 2$ Krein Collision & Zero-Energy Runaway, M1–M3):** sweeping $\\delta$ separates Hermitian avoided crossing (`L`) from Krein collision (`R`, exact Krein EPs at $\\delta = \\pm g$, complex bubble $|\\delta| < g$). Inside at $\\delta = 0$ (M3), the null state blooms `36.60×` in amplitude (`1339.4×` energy, `+31.3 dB`) while conserving $Q_J(t) \\equiv 0$ to `0.00e+00`. **Part II (Lattice Krein Pearl Necklace, exact $L_s = 1, L_5 = 1$ transfer operator, M4–M5):** sweeping $\\beta \\in [0, 2.1]$ keeps OS-positive `dw` (`L`) 100% real, while `DW/PV` (`R`) reveals three exact collision bubbles as rising positive-Krein gauge modes $n = 1, 2, 3$ pierce the stationary negative-Krein Pauli–Villars ghost near $\\lambda/\\lambda_E \\approx 0.09$; the 2-harmonic odd correlator turns from monotonic decay at $\\beta = 0$ into a damped Euclidean cosine bell flipping sign every `8.74` lattice slices. **Part III ($L_s = 2$ Spatial-Swap Parallax, M6):** symmetric $S_x = +1$ local plaquette (`L`) rides the Krein bubble while staggered $S_x = -1$ (`R`) is symmetry-blind to it and decays purely real."
+  },
+  {
+    "num": 14,
+    "id": "14_anomaly_keyhole",
+    "title": "The Anomaly Keyhole",
+    "subtitle": "Principal-angle ghosts, antipodal nonlocality, and the S³ winding loop",
+    "date": "2026-11-27",
+    "duration": "0:40",
+    "duration_sec": 39.54,
+    "thesis": "A principal-angle cut stays pointwise positive while leaking negative Fourier ghosts; zero-mode-subtracted divergence checks hide a chiral anomaly to `7e-14`, until antipodal separation and a degree-1 loop on $S^3$ unwind it by exact integer turns.",
+    "notes": "Exposes three independent blind spots in 2D chiral $U(1)$ lattice gauge theory where broken reflection positivity or a chiral gauge anomaly hides to `~1e-15` behind the wrong aperture (6 movements). **Part I (Principal-Angle Keyhole, M1–M2):** on $S^1$, Villain-unwrapped Gaussian (`L`) stays strictly Bochner-positive while cutting at $\\pm\\pi$ (`R`, pointwise $> 0$) leaks `6` negative Fourier modes; in the exact $4 \\times 1$ reflection Gram matrix, Pythagorean `3-4-5-0` (`VX`) is reflection positive (`#neg = 0`), while the principal-angle mutant (`VXp`) breaks RP (`#neg = 20`) and anomalous `3-4-5-1` breaks gauge lift, symmetry, and RP (`#neg = 16`). **Part II (Locality Keyhole, 2D overlap $H_T$, $L = 10$, M3–M4):** zero-mode-subtracted `S1a` closes `|d*k - q|` to `<= 7.15e-14` for anomaly-free and anomalous charge sets alike; sweeping to the antipode `(L/2, L/2)` sends `3-4-5-0` (`L`) to `-0.0043` while locking anomalous `3-4-5-1` (`-1.0017`) and `(1 | 0)` (`+0.9975`) onto quantized nonlocal shelves. **Part III (Homotopy / Winding Keyhole on $S^3$, M5–M6):** three $n_L = n_R, c_1 = 0$ charge sets all pass local gauge invariance (`<= 5.5e-15`) and degree-0 loops (`0.000000`), yet around a degree-1 loop $T^2 \\times S^1 \\to S^3$ the unwrapped chiral determinant phase winds by exact integer turns `-A` (`0, -1, -2`) via $\\pi_3(SU(n)) = \\mathbb{Z}$."
+  },
+  {
+    "num": 15,
+    "id": "15_zero_mode_keyhole",
+    "title": "The Zero-Mode Keyhole",
+    "subtitle": "Monopole Berry aliases, Hadamard cancellation at δ = 0, and the 49 chiral zero modes",
+    "date": "2026-12-01",
+    "duration": "0:34",
+    "duration_sec": 34.30,
+    "thesis": "Averaging a pseudoscalar 2-form without $\\det R$ wipes it to zero; two pieces of a chiral vertex both blow up linearly in $L$ at an exact zero mode while their sum locks dead flat at $O(1)$.",
+    "notes": "Shows how apparent zero-mode singularities in the 2D anomaly-free chiral `3-4-5-0` overlap theory ($H_T, m = 0.7$, AP–AP) hide exact geometric cancellation across three apertures (6 movements). **Part I (Monopole Berry-Flux Keyhole, M1–M2):** each species carries unit skyrmion Chern number `+1.0000000000`, so continuum Berry flux cancels by $3^2 + 4^2 - 5^2 = 0$; averaging KK's flat-field 2-form curl $C_L(h)$ over $O(2, \\mathbb{Z})$ without $\\det R$ wipes it identically (`6.11e-16`, `L`), while the $\\det R$-weighted pullback preserves it (`4.77e-15`, `R`), decaying exponentially (`0.4516` at $L=6$ to `1.06e-4` at $L=16$); across `11` discrete Fock jumps on $h_1 \\in [0, 2\\pi)$, the residual $\\varepsilon(h_1)$ stays 100% continuous (`28.0×` drop from $L=8$ to $L=12$). **Part II (Hadamard Cancellation at exact $\\delta = 0$, M3–M4):** at the double zero mode $h = (\\pi, \\pi)$ (`smin <= 9.1e-16`), the bare vertex (`L`) and commutator (`R`) on $k = (0, 2\\pi/L)$ both grow linearly in $L$ (`0.881 -> 14.405` across $L = 8..128$), while their Clifford-cancelled sum $R_m(0) = dD_0 - q[\\phi, \\gamma_5 D_0]$ (`R`, M4) locks dead flat at $O(1)$ (`40.7×` cancellation on `(0, k)` at exact $1/(2\\sqrt{2}) = 0.354$). **Part III (49-Zero-Mode Schur-Transfer Keyhole, M5–M6):** enumerates all `49` distinct zero modes on $(-\\pi, \\pi]^2$ (unique double zero mode $(\\pi, \\pi)$); walking through $(\\pi, \\pi)$ drops the free determinant (`L`) to exact `0.00e+00` while the quantum $2 \\times 2$ Schur complement (`R`) rides a smooth lifted floor, verifying the exact Schur-transfer determinant identity to `4.3e-9 .. 1.1e-11`."
+  }
+]
