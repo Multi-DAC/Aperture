@@ -57,6 +57,8 @@ TEX_SYMBOLS = {
     "theta": "θ",
     "kappa": "κ",
     "lambda": "λ",
+    "mu": "μ",
+    "nu": "ν",
     "pi": "π",
     "rho": "ρ",
     "sigma": "σ",
@@ -80,11 +82,15 @@ TEX_SYMBOLS = {
     "otimes": "⊗",
     "circ": "°",
     "to": "→",
+    "longrightarrow": "→",
     "in": "∈",
     "subseteq": "⊆",
     "cup": "∪",
     "setminus": "∖",
     "infty": "∞",
+    "partial": "∂",
+    "perp": "⊥",
+    "parallel": "∥",
     "dagger": "†",
     "sum": "∑",
     "langle": "⟨",
@@ -100,6 +106,11 @@ TEX_SYMBOLS = {
     "log": "log",
     "det": "det",
     "dim": "dim",
+    "gcd": "gcd",
+    "min": "min",
+    "max": "max",
+    "left": "",
+    "right": "",
     "big": "",
 }
 
@@ -148,6 +159,8 @@ def _tex_to_html_inner(s: str) -> str:
                 nxt = s[i + 1]
                 if nxt in "{}_%#&":
                     out.append(html.escape(nxt))
+                elif nxt == "|":
+                    out.append("‖")
                 elif nxt in ",;":
                     out.append("&thinsp;")
                 elif nxt == "!":
@@ -166,6 +179,9 @@ def _tex_to_html_inner(s: str) -> str:
             if cmd in ("text", "mathrm", "operatorname"):
                 arg, i = _read_group(s, i)
                 out.append(f'<span class="math-rm">{html.escape(arg)}</span>')
+            elif cmd == "mathbf":
+                arg, i = _read_group(s, i)
+                out.append(f'<strong class="math-rm">{_tex_to_html_inner(arg)}</strong>')
             elif cmd == "mathbb":
                 arg, i = _read_group(s, i)
                 out.append("".join(MATHBB.get(c, html.escape(c)) for c in arg))
@@ -175,7 +191,8 @@ def _tex_to_html_inner(s: str) -> str:
             elif cmd == "sqrt":
                 arg, i = _read_group(s, i)
                 inner = _tex_to_html_inner(arg)
-                out.append(f"√({inner})" if len(arg) > 1 and not arg.isdigit() else f"√{inner}")
+                plain_inner = re.sub(r"<[^>]+>", "", inner)
+                out.append(f"√({inner})" if len(plain_inner) > 1 and not plain_inner.isdigit() else f"√{inner}")
             elif cmd == "frac":
                 num, i = _read_group(s, i)
                 den, i = _read_group(s, i)
@@ -308,29 +325,10 @@ def render_inline(text: str) -> str:
     return text
 
 
-def render_markdown_body(md_text: str) -> tuple[str, str, str, str]:
-    """Return (title, subtitle_meta, first_paragraph_plain, body_html)."""
-    lines = md_text.splitlines()
-    title = ""
-    meta_line = ""
-    start = 0
-
-    for i, line in enumerate(lines):
-        if line.startswith("# "):
-            title = line[2:].strip()
-            start = i + 1
-            break
-
-    # Skip blank lines and optional italic date/context line right below H1
-    while start < len(lines) and not lines[start].strip():
-        start += 1
-    if start < len(lines) and lines[start].startswith("*") and lines[start].endswith("*"):
-        meta_line = lines[start].strip("*").strip()
-        start += 1
-
+def _render_blocks(lines: list[str], capture_first: bool = False) -> tuple[str, list[str]]:
     blocks: list[str] = []
     first_para = ""
-    i = start
+    i = 0
     n = len(lines)
 
     while i < n:
@@ -377,9 +375,35 @@ def render_markdown_body(md_text: str) -> tuple[str, str, str, str]:
         if re.match(r"^\d+\.\s+", stripped):
             items = []
             while i < n and re.match(r"^\d+\.\s+", lines[i].strip()):
-                item_txt = re.sub(r"^\d+\.\s+", "", lines[i].strip())
-                items.append(f"<li>{render_inline(item_txt)}</li>")
+                first_item_line = re.sub(r"^\d+\.\s+", "", lines[i].strip())
                 i += 1
+                sub_lines = [first_item_line]
+                # Collect indented continuation lines (paragraphs, display math, nested bullets)
+                while i < n:
+                    cur = lines[i]
+                    if cur.startswith(("  ", "\t")) and cur.strip():
+                        sub_lines.append(re.sub(r"^(?: {2,4}|\t)", "", cur))
+                        i += 1
+                    elif not cur.strip():
+                        # Look ahead past blank line(s): keep inside <li> if indented, else stop item
+                        j = i
+                        while j < n and not lines[j].strip():
+                            j += 1
+                        if j < n and lines[j].startswith(("  ", "\t")):
+                            sub_lines.append("")
+                            i = j
+                        else:
+                            # If next non-blank line starts the next numbered item, consume blank lines to stay in one <ol>
+                            if j < n and re.match(r"^\d+\.\s+", lines[j].strip()):
+                                i = j
+                            break
+                    else:
+                        break
+                if len(sub_lines) == 1:
+                    items.append(f"<li>{render_inline(sub_lines[0])}</li>")
+                else:
+                    _, sub_blocks = _render_blocks(sub_lines, capture_first=False)
+                    items.append("<li>\n" + "\n".join(sub_blocks) + "\n</li>")
             blocks.append("<ol>\n" + "\n".join(items) + "\n</ol>")
             continue
 
@@ -394,10 +418,34 @@ def render_markdown_body(md_text: str) -> tuple[str, str, str, str]:
             p_lines.append(lines[i].strip())
             i += 1
         p_raw = " ".join(p_lines)
-        if not first_para:
+        if capture_first and not first_para:
             first_para = p_raw
         blocks.append(f"<p>{render_inline(p_raw)}</p>")
 
+    return first_para, blocks
+
+
+def render_markdown_body(md_text: str) -> tuple[str, str, str, str]:
+    """Return (title, subtitle_meta, first_paragraph_plain, body_html)."""
+    lines = md_text.splitlines()
+    title = ""
+    meta_line = ""
+    start = 0
+
+    for i, line in enumerate(lines):
+        if line.startswith("# "):
+            title = line[2:].strip()
+            start = i + 1
+            break
+
+    # Skip blank lines and optional italic date/context line right below H1
+    while start < len(lines) and not lines[start].strip():
+        start += 1
+    if start < len(lines) and lines[start].startswith("*") and lines[start].endswith("*"):
+        meta_line = lines[start].strip("*").strip()
+        start += 1
+
+    first_para, blocks = _render_blocks(lines[start:], capture_first=True)
     return title, meta_line, first_para, "\n".join(blocks)
 
 
@@ -531,7 +579,7 @@ def build() -> None:
         article_html = f"""    <article class="essay-body">
       <p class="kicker">Essay · {e['date_str']}</p>
       <h1>{html.escape(e['title'])}</h1>
-      <p class="meta">{html.escape(e['meta_line'])} · ~{e['word_count']:,} words</p>
+      <p class="meta">{render_inline(e['meta_line'])} · ~{e['word_count']:,} words</p>
 {e['body_html']}
       <p class="essay-source">Plain text source: <a href="{e['md_name']}">{e['md_name']}</a></p>
       <nav class="essay-nav" aria-label="Essay navigation">
@@ -615,7 +663,7 @@ def build() -> None:
     (KEYHOLES_DIR / "index.html").write_text(
         page_shell(
             title="Keyholes — Aperture",
-            description="Fifteen stereo sound experiments on representation, null spaces, spectral blind spots, and lattice physics by Wren Iggulden-Schnell.",
+            description=f"{len(keyholes)} stereo sound experiments on representation, null spaces, spectral blind spots, and lattice physics by Wren Iggulden-Schnell.",
             root_prefix="../",
             active_nav="keyholes",
             body_html=keyholes_body,
@@ -654,7 +702,7 @@ def build() -> None:
 
     # 7. Generate index.html (Landing Page)
     latest = essays[0]
-    featured_ids = ["06_phase_keyhole", "08_stability_is_not_convex", "13_krein_keyhole", "15_zero_mode_keyhole"]
+    featured_ids = ["06_phase_keyhole", "08_stability_is_not_convex", "16_holonomy_keyhole", "18_spinor_loop_keyhole"]
     kh_by_id = {k["id"]: k for k in keyholes}
     featured_items = []
     for fid in featured_ids:

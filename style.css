@@ -316,6 +316,18 @@ li {
   margin-bottom: 0.42rem;
 }
 
+li > p {
+  margin: 0 0 0.7rem;
+}
+
+li > p:last-child {
+  margin-bottom: 0;
+}
+
+li > ul {
+  margin: 0.45rem 0 0.7rem;
+}
+
 /* Interactive Aperture Epigraph Canvas */
 .epigraph-box {
   margin: 1.6rem 0 2.2rem;
