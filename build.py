@@ -46,7 +46,10 @@ TEX_SYMBOLS = {
     "Delta": "Δ",
     "Gamma": "Γ",
     "Lambda": "Λ",
+    "Omega": "Ω",
     "Phi": "Φ",
+    "Psi": "Ψ",
+    "GHZ": '<span class="math-rm">GHZ</span>',
     "alpha": "α",
     "beta": "β",
     "gamma": "γ",
@@ -59,6 +62,7 @@ TEX_SYMBOLS = {
     "lambda": "λ",
     "mu": "μ",
     "nu": "ν",
+    "xi": "ξ",
     "pi": "π",
     "rho": "ρ",
     "sigma": "σ",
@@ -66,12 +70,17 @@ TEX_SYMBOLS = {
     "phi": "φ",
     "varphi": "φ",
     "chi": "χ",
+    "psi": "ψ",
     "omega": "ω",
+    "zeta": "ζ",
+    "ell": "ℓ",
     "approx": "≈",
     "equiv": "≡",
     "le": "≤",
     "ge": "≥",
     "ne": "≠",
+    "neq": "≠",
+    "succ": "≻",
     "lesssim": "≲",
     "sim": "∼",
     "pm": "±",
@@ -79,25 +88,33 @@ TEX_SYMBOLS = {
     "cdot": "·",
     "qquad": "&emsp;&emsp;",
     "quad": "&emsp;",
+    "oplus": "⊕",
     "otimes": "⊗",
     "circ": "°",
     "to": "→",
     "longrightarrow": "→",
+    "mapsto": "↦",
+    "hookrightarrow": "↪",
     "in": "∈",
+    "subset": "⊂",
     "subseteq": "⊆",
     "cup": "∪",
     "setminus": "∖",
+    "mid": "&thinsp;|&thinsp;",
     "infty": "∞",
     "partial": "∂",
     "perp": "⊥",
     "parallel": "∥",
     "dagger": "†",
     "sum": "∑",
+    "prod": "∏",
     "langle": "⟨",
     "rangle": "⟩",
     "lfloor": "⌊",
     "rfloor": "⌋",
     "dots": "…",
+    "ldots": "…",
+    "cdots": "⋯",
     "cos": "cos",
     "cosh": "cosh",
     "sin": "sin",
@@ -106,16 +123,21 @@ TEX_SYMBOLS = {
     "log": "log",
     "det": "det",
     "dim": "dim",
+    "ker": "ker",
+    "lim": "lim",
     "gcd": "gcd",
     "min": "min",
     "max": "max",
     "left": "",
     "right": "",
     "big": "",
+    "Bigl": "",
+    "Bigr": "",
 }
 
 MATHBB = {"R": "ℝ", "Z": "ℤ", "C": "ℂ", "N": "ℕ", "Q": "ℚ"}
-MATHCAL = {"O": "𝒪", "U": "𝒰", "H": "ℋ", "L": "ℒ", "M": "ℳ", "C": "𝒞", "S": "𝒮"}
+MATHCAL = {"B": "ℬ", "O": "𝒪", "U": "𝒰", "H": "ℋ", "L": "ℒ", "M": "ℳ", "C": "𝒞", "S": "𝒮"}
+MATHFRAK = {"S": "𝔖"}
 
 
 def _read_group(s: str, i: int) -> tuple[str, int]:
@@ -188,21 +210,32 @@ def _tex_to_html_inner(s: str) -> str:
             elif cmd == "mathcal":
                 arg, i = _read_group(s, i)
                 out.append("".join(MATHCAL.get(c, html.escape(c)) for c in arg))
+            elif cmd == "mathfrak":
+                arg, i = _read_group(s, i)
+                out.append("".join(MATHFRAK.get(c, html.escape(c)) for c in arg))
+            elif cmd == "ket":
+                arg, i = _read_group(s, i)
+                out.append(f"|{_tex_to_html_inner(arg)}⟩")
+            elif cmd == "pmod":
+                arg, i = _read_group(s, i)
+                out.append(f'&thinsp;(<span class="math-rm">mod</span>&thinsp;{_tex_to_html_inner(arg)})')
             elif cmd == "sqrt":
                 arg, i = _read_group(s, i)
                 inner = _tex_to_html_inner(arg)
                 plain_inner = re.sub(r"<[^>]+>", "", inner)
                 out.append(f"√({inner})" if len(plain_inner) > 1 and not plain_inner.isdigit() else f"√{inner}")
-            elif cmd == "frac":
+            elif cmd in ("frac", "tfrac"):
                 num, i = _read_group(s, i)
                 den, i = _read_group(s, i)
                 nh = _tex_to_html_inner(num)
                 dh = _tex_to_html_inner(den)
                 if len(num) > 2 and any(op in num for op in "+- "):
                     nh = f"({nh})"
-                if len(den) > 2 and any(op in den for op in "+- "):
+                if (len(den) > 2 and any(op in den for op in "+- ")) or re.fullmatch(r"[A-Za-z]{2,}", den):
                     dh = f"({dh})"
                 out.append(f"{nh}/{dh}")
+                if i < n and s[i] == "\\":
+                    out.append("&thinsp;")
             elif cmd == "binom":
                 top, i = _read_group(s, i)
                 bot, i = _read_group(s, i)
@@ -210,9 +243,12 @@ def _tex_to_html_inner(s: str) -> str:
             elif cmd == "tilde":
                 arg, i = _read_group(s, i)
                 out.append(f"{_tex_to_html_inner(arg)}&#x0303;")
-            elif cmd == "widehat":
+            elif cmd in ("widehat", "hat"):
                 arg, i = _read_group(s, i)
                 out.append(f"{_tex_to_html_inner(arg)}&#x0302;")
+            elif cmd == "bar":
+                arg, i = _read_group(s, i)
+                out.append(f"{_tex_to_html_inner(arg)}&#x0304;")
             elif cmd == "vec":
                 arg, i = _read_group(s, i)
                 out.append(f"{_tex_to_html_inner(arg)}&#x20D7;")
@@ -702,7 +738,7 @@ def build() -> None:
 
     # 7. Generate index.html (Landing Page)
     latest = essays[0]
-    featured_ids = ["06_phase_keyhole", "08_stability_is_not_convex", "16_holonomy_keyhole", "18_spinor_loop_keyhole"]
+    featured_ids = ["06_phase_keyhole", "08_stability_is_not_convex", "20_position_keyhole", "21_shadow_keyhole"]
     kh_by_id = {k["id"]: k for k in keyholes}
     featured_items = []
     for fid in featured_ids:
